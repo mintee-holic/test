@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+
+<style>
+  /* ==========================================================
+     [디자인 참조] Astra 테마 계열 — 컨설턴트/1인 전문가 원페이지 랜딩에서
+     자주 쓰이는 "섹션별 풀블리드 색상 밴드" 구조를 참조.
+     Astra는 절제된 타이포그래피와 넉넉한 여백, 섹션 간 명확한 색상
+     대비로 신뢰감을 주는 것이 특징 → 이 포트폴리오의 "인사 원장" 컨셉과
+     결합해, 각 섹션을 색이 다른 "카드/장(chapter)"처럼 넘겨보는 구조로 재구성.
+
+     팔레트(공통 토큰 + 섹션별 톤 변형):
+     - Ink       #1D2B24  기본 텍스트/다크 섹션 배경
+     - Paper     #F3F4EF  라이트 섹션 배경(기본)
+     - Bronze    #A9791F  강조색(전 섹션 공통 유지 — 브랜드 일관성)
+     - Sand      #ECE6D6  핵심역량 섹션(원장/기록 톤)
+     - Sage      #E4EAE2  프로젝트 섹션(성장/실행 톤)
+     - Mist      #E6EBEE  경력 섹션(연대기/차분한 톤)
+     - Ink-Deep  #17241C  자격/CTA 섹션(권위/마무리 톤)
+     ========================================================== */
+
+  :root {
+    --ink: #1D2B24;
+    --ink-deep: #17241C;
+    --paper: #F3F4EF;
+    --slate: #5C665F;
+    --slate-onDark: #A9B3A4;
+    --bronze: #A9791F;
+    --bronze-onDark: #D8AE55;
+    --hairline: #DBD9CE;
+    --hairline-onDark: #33443A;
+    --paper-raised: #FFFFFF;
+
+    --sand: #ECE6D6;
+    --sage: #E4EAE2;
+    --mist: #E6EBEE;
+
+    --font-display: "Noto Serif KR", serif;
+    --font-body: "Pretendard Variable", "Pretendard", -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  /* 섹션 공통: 풀블리드 배경 + 내부 컨텐츠는 폭 제한 */
+  section {
+    padding: 96px 24px;
+  }
+
+  .section-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    margin-bottom: 20px;
+  }
+
+  .eyebrow .num { color: var(--slate); opacity: 0.6; }
+
+  h2.section-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(24px, 3.2vw, 32px);
+    letter-spacing: -0.01em;
+    margin-bottom: 40px;
+  }
+
+  .placeholder { color: #A7ACA1; font-size: 14px; font-style: italic; }
+
+  /* ==========================================================
+     [내비게이션]
+     ========================================================== */
+  #nav-main {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(243, 244, 239, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  #nav-main .nav-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    overflow-x: auto;
+  }
+
+  #nav-main ul { display: flex; gap: 4px; }
+
+  #nav-main li a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 14px;
+    font-size: 13px;
+    color: var(--slate);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  #nav-main li a:hover { color: var(--ink); border-color: var(--bronze); }
+
+  #nav-main li a .tab-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--bronze);
+    opacity: 0.7;
+  }
+
+  /* ==========================================================
+     [섹션별 색상 밴드]
+     ========================================================== */
+  #section-hero { background: var(--paper); }
+
+  #section-competency {
+    background: var(--sand);
+  }
+
+  #section-projects {
+    background: var(--sage);
+  }
+
+  #section-timeline {
+    background: var(--mist);
+  }
+
+  #section-credentials {
+    background: var(--ink-deep);
+    color: var(--paper);
+  }
+  #section-credentials .eyebrow { color: var(--bronze-onDark); }
+  #section-credentials .eyebrow .num { color: var(--slate-onDark); }
+
+  #section-testimonials { background: var(--paper); }
+
+  #section-cta {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  #section-cta .eyebrow { color: var(--bronze-onDark); }
+  #section-cta .eyebrow .num { color: var(--slate-onDark); }
+
+  /* ==========================================================
+     [히어로]
+     ========================================================== */
+  #section-hero { padding-top: 72px; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  .hero-position { font-size: 16px; color: var(--slate); max-width: 34ch; }
+
+  .kpi-stack { display: flex; flex-direction: column; gap: 12px; }
+
+  .kpi-card {
+    border: 1px solid var(--hairline);
+    background: var(--paper-raised);
+    border-left: 3px solid var(--bronze);
+    padding: 14px 18px;
+  }
+
+  .kpi-card .kpi-num {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .kpi-card .kpi-label { font-size: 12px; color: var(--slate); margin-top: 2px; }
+
+  @media (max-width: 720px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  /* ==========================================================
+     [핵심 역량 — 3년 성과 원장]  (sand 배경)
+     ========================================================== */
+  .competency-list { display: flex; flex-direction: column; }
+
+  .competency-list li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 20px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(29, 43, 34, 0.14);
+  }
+
+  .competency-list li:last-of-type { border-bottom: 1px solid rgba(29, 43, 34, 0.14); }
+
+  .competency-list strong {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--bronze);
+    font-weight: 600;
+  }
+
+  .competency-list span.detail { font-size: 15px; color: var(--ink); }
+
+  /* ==========================================================
+     [공용 카드 — 프로젝트 / 자격 / 추천사]
+     ========================================================== */
+  .card-grid { display: grid; gap: 20px; }
+
+  .info-card {
+    border: 1px solid var(--hairline);
+    background: var(--paper-raised);
+    padding: 24px;
+  }
+
+  #section-credentials .info-card,
+  #section-cta .info-card {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(255,255,255,0.14);
+  }
+
+  .info-card h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .info-card p { font-size: 14px; color: var(--slate); }
+
+  /* ==========================================================
+     [경력 타임라인] (mist 배경)
+     ========================================================== */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    border-left: 1px solid rgba(29, 43, 34, 0.18);
+  }
+
+  .timeline-item { position: relative; padding-bottom: 32px; }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bronze);
+  }
+
+  /* ==========================================================
+     [자격/전문성] (ink-deep 배경)
+     ========================================================== */
+  .credential-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .credential-tags span {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    color: var(--paper);
+  }
+
+  /* ==========================================================
+     [추천사]
+     ========================================================== */
+  .testimonial {
+    border-left: 3px solid var(--bronze);
+    padding-left: 20px;
+    margin-bottom: 28px;
+  }
+
+  .testimonial p.quote {
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .testimonial p.source {
+    font-size: 13px;
+    color: var(--slate);
+  }
+
+  /* ==========================================================
+     [CTA] (ink 배경)
+     ========================================================== */
+  #section-cta { text-align: center; padding-bottom: 120px; }
+
+  .cta-button {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 14px 32px;
+    background: var(--bronze);
+    color: var(--ink-deep);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+
+  <nav id="nav-main">
+    <div class="nav-inner">
+      <ul>
+        <li><a href="#section-hero"><span class="tab-num">01</span>홈</a></li>
+        <li><a href="#section-competency"><span class="tab-num">02</span>핵심역량</a></li>
+        <li><a href="#section-projects"><span class="tab-num">03</span>프로젝트</a></li>
+        <li><a href="#section-timeline"><span class="tab-num">04</span>경력</a></li>
+        <li><a href="#section-credentials"><span class="tab-num">05</span>자격/전문성</a></li>
+        <li><a href="#section-testimonials"><span class="tab-num">06</span>추천사</a></li>
+        <li><a href="#section-cta"><span class="tab-num">07</span>문의</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- SECTION 1: 히어로 (Paper) -->
+  <section id="section-hero">
+    <div class="section-inner">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-name">김지현</p>
+          <p class="hero-position">7년차 HR 전문가 · 채용전략 & 조직문화 컨설팅</p>
+        </div>
+        <div class="kpi-stack">
+          <div class="kpi-card">
+            <div class="kpi-num">340+</div>
+            <div class="kpi-label">누적 채용 진행 건수</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">-38%</div>
+            <div class="kpi-label">평균 채용 리드타임 단축</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">4.6/5</div>
+            <div class="kpi-label">조직문화 만족도 평균</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 핵심 역량 (Sand) -->
+  <section id="section-competency">
+    <div class="section-inner">
+      <div class="eyebrow"><span class="num">02</span>Core Competency</div>
+      <h2 class="section-title">지난 3년의 성과</h2>
+      <ul class="competency-list">
+        <li><strong>2024</strong><span class="detail">채용 프로세스 전면 재설계, 평균 채용 리드타임 45일 → 28일로 단축</span></li>
+        <li><strong>2024</strong><span class="detail">신규 온보딩 프로그램 도입, 입사 6개월 내 조기 퇴사율 22% → 9%로 감소</span></li>
+        <li><strong>2023</strong><span class="detail">데이터 기반 인력 계획 체계 구축, 채용 예산 대비 실행 정확도 85% 달성</span></li>
+        <li><strong>2023</strong><span class="detail">조직문화 진단 및 개선 프로젝트 주도, 직원 만족도 조사 3.6 → 4.4(5점 만점)로 상승</span></li>
+        <li><strong>2022</strong><span class="detail">ATS(지원자 추적 시스템) 도입 및 정착, 채용 담당자 1인당 처리 지원자 수 40% 증가</span></li>
+        <li><strong>2022</strong><span class="detail">신입/경력 채용 총 120건 진행, 최종 합격자 현업 배치 만족도 92%</span></li>
+      </ul>
+      <p class="placeholder" style="margin-top:16px;">[※ 위 성과는 예시로 임의 작성 — 실제 데이터로 교체 필요]</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 대표 프로젝트 (Sage) -->
+  <section id="section-projects">
+    <div class="section-inner">
+      <div class="eyebrow"><span class="num">03</span>Projects</div>
+      <h2 class="section-title">대표 프로젝트</h2>
+      <div class="card-grid">
+        <div class="info-card">
+          <h3>스타트업 3사 채용 파이프라인 구축</h3>
+          <p>채용 전략 총괄 · 시리즈 A~B 스타트업 3곳의 채용 프로세스를 표준화하여 평균 채용 리드타임을 45일에서 27일로 단축, 오퍼 수락률 68% → 84% 개선</p>
+        </div>
+        <div class="info-card">
+          <h3>중견 제조업 조직문화 진단 및 개선</h3>
+          <p>조직문화 컨설턴트 · 전사 진단 설문 및 인터뷰 기반 개선안 설계, 6개월 후속 조사에서 직원 만족도 3.4 → 4.3(5점 만점)로 상승</p>
+        </div>
+        <div class="info-card">
+          <h3>IT 서비스사 온보딩 프로그램 재설계</h3>
+          <p>피플팀 리드 · 4주 온보딩 커리큘럼 설계 및 도입, 입사 6개월 내 조기 퇴사율 21% → 8%로 감소</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 경력 타임라인 (Mist) -->
+  <section id="section-timeline">
+    <div class="section-inner">
+      <div class="eyebrow"><span class="num">04</span>Career Timeline</div>
+      <h2 class="section-title">경력</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <strong>㈜브라이트웍스</strong> · HR팀 매니저 (2022 – 2025)<br>
+          <span style="color:var(--slate); font-size:14px;">채용·온보딩·조직문화 총괄, 팀 규모 4인 → 9인으로 확장</span>
+        </div>
+        <div class="timeline-item">
+          <strong>테크노베이션 코리아</strong> · 채용 담당 (2020 – 2022)<br>
+          <span style="color:var(--slate); font-size:14px;">개발/디자인 직군 채용 리드, 연 평균 80건 채용 진행</span>
+        </div>
+        <div class="timeline-item">
+          <strong>피플앤그로스 컨설팅</strong> · HR 컨설턴트 (2018 – 2020)<br>
+          <span style="color:var(--slate); font-size:14px;">중소기업 대상 인사제도 설계 및 조직진단 프로젝트 수행</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 자격/전문성 (Ink Deep) -->
+  <section id="section-credentials">
+    <div class="section-inner">
+      <div class="eyebrow"><span class="num">05</span>Credentials</div>
+      <h2 class="section-title">자격 · 전문성</h2>
+      <div class="credential-tags">
+        <span>공인노무사(2급)</span>
+        <span>SHRM-CP</span>
+        <span>Greenhouse ATS</span>
+        <span>원티드 ATS</span>
+        <span>Notion</span>
+        <span>Google Workspace</span>
+        <span>Looker Studio</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 추천사 (Paper) -->
+  <section id="section-testimonials">
+    <div class="section-inner">
+      <div class="eyebrow"><span class="num">06</span>Testimonials</div>
+      <h2 class="section-title">추천사</h2>
+      <div class="testimonial">
+        <p class="quote">"채용부터 온보딩까지 전체 흐름을 데이터로 설명해주셔서 의사결정이 훨씬 빨라졌습니다."</p>
+        <p class="source">前 ㈜브라이트웍스 대표</p>
+      </div>
+      <div class="testimonial">
+        <p class="quote">"조직문화 이슈를 숫자로 짚어내고 실행까지 이어가는 몇 안 되는 HR 전문가입니다."</p>
+        <p class="source">테크노베이션 코리아 CHRO</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: CTA (Ink) -->
+  <section id="section-cta">
+    <div class="section-inner">
+      <div class="eyebrow" style="justify-content:center;"><span class="num">07</span>Contact</div>
+      <h2 class="section-title">함께 일해보고 싶으신가요?</h2>
+      <p>jihyun.kim.hr@gmail.com · linkedin.com/in/jihyunkim-hr</p>
+      <a class="cta-button" href="mailto:jihyun.kim.hr@gmail.com">이메일로 문의하기</a>
+    </div>
+  </section>
+
+</body>
+</html>
